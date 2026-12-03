@@ -1,0 +1,22 @@
+#include <stdio.h>
+int main() {
+    int n;
+    if (scanf("%d", &n) != 1) {
+        return 0;
+    }
+    int arr[10][10];
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &arr[i][j]);
+        }
+    }
+    int primary_sum = 0;
+    int secondary_sum = 0;
+    for (int i = 0; i < n; i++) {
+        primary_sum += arr[i][i];
+        secondary_sum += arr[i][n - 1 - i];
+    }
+    printf("%d\n", primary_sum);
+    printf("%d\n", secondary_sum);
+    return 0;
+}
