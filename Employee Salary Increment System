@@ -1,0 +1,39 @@
+Employee Salary Increment System#include <stdio.h>
+
+// Define the Employee structure
+struct Employee {
+    int empId;
+    char name[105];
+    int experience;
+    double salary;
+};
+
+int main() {
+    int n;
+
+    // Read number of employees
+    if (scanf("%d", &n) != 1) {
+        return 1;
+    }
+
+    struct Employee emp[105];
+
+    // Read employee details and apply increment condition
+    for (int i = 0; i < n; i++) {
+        if (scanf("%d %104s %d %lf", &emp[i].empId, emp[i].name, &emp[i].experience, &emp[i].salary) != 4) {
+            return 1;
+        }
+
+        // Apply 12% increment if salary < 60000 AND experience > 5 years
+        if (emp[i].salary < 60000.0 && emp[i].experience > 5) {
+            emp[i].salary += emp[i].salary * 0.12;
+        }
+    }
+
+    // Display updated employee records
+    for (int i = 0; i < n; i++) {
+        printf("%d %s %d %.2f\n", emp[i].empId, emp[i].name, emp[i].experience, emp[i].salary);
+    }
+
+    return 0;
+}
