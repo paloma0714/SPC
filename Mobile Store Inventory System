@@ -1,0 +1,44 @@
+#include <stdio.h>
+
+// Define the Mobile structure
+struct Mobile {
+    char brand[105];
+    int price;
+};
+
+// Function to find and return the most expensive mobile phone
+struct Mobile expensive(struct Mobile m[], int n) {
+    struct Mobile max_mobile = m[0];
+
+    for (int i = 1; i < n; i++) {
+        if (m[i].price > max_mobile.price) {
+            max_mobile = m[i];
+        }
+    }
+
+    return max_mobile;
+}
+
+int main() {
+    int n;
+
+    // Read the number of mobile phones
+    if (scanf("%d", &n) != 1) {
+        return 1;
+    }
+
+    struct Mobile mobiles[1005];
+
+    // Read brand name and price for each mobile
+    for (int i = 0; i < n; i++) {
+        if (scanf("%104s %d", mobiles[i].brand, &mobiles[i].price) != 2) {
+            return 1;
+        }
+    }
+
+    // Find and print the most expensive mobile
+    struct Mobile top_mobile = expensive(mobiles, n);
+    printf("%s %d\n", top_mobile.brand, top_mobile.price);
+
+    return 0;
+}
